@@ -22,7 +22,7 @@ test("winner-ready routes stay inside every required viewport", async ({ page })
         scrollWidth: document.documentElement.scrollWidth,
       }));
       if (dimensions.scrollWidth > dimensions.clientWidth) {
-        const overflowingElements = await page.locator("main *").evaluateAll((elements) => elements
+        const overflowingElements = await page.locator("body *").evaluateAll((elements) => elements
           .map((element) => ({
             tag: element.tagName,
             className: element.className,

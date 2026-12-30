@@ -31,3 +31,9 @@ Patched Next/eslint-config-next to 16.5.3 and Vitest to 4.1.12, refreshed compat
 Local browser execution is unavailable in this workspace: the Playwright browser download resets, branded Chrome is absent, and the installed Chromium launcher points to a missing executable. No failed browser assertions were bypassed; the tests could not launch. The hosted workflow installs the matching Chromium binary and must pass all nine browser scenarios before merge. A supported executable override is available for environments that already contain a complete browser installation.
 
 Portability adjustment: the tsx CLI attempted a Unix IPC listener denied by this workspace. The synthetic seed now uses the documented [Node preload integration](https://github.com/privatenumber/tsx/blob/master/docs/dev-api/node-cli.md), `node --import tsx scripts/seed.ts`, preserving its deterministic behavior without the CLI control socket. The seed script itself is unchanged.
+
+## Hosted browser follow-up
+
+The first hosted run passed eight of nine scenarios. The viewport audit found 17 pixels of horizontal scrolling at 768 pixels on the full campaign dashboard. Diagnostic bounds showed no overflowing element inside the main content. The shared header kept all navigation items on a single flex line; the app/demo shells hide that header and passed.
+
+Plan before the layout edit: retain every navigation action and label, allow the header and action row to wrap when space is insufficient, keep the existing viewport assertion unchanged, and rerun all nine scenarios. [MDN flex-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-wrap) describes line wrapping instead of clipping or dropping content. The installed Next CSS guide was read. Overflow diagnostics now cover the entire body, including navigation. No unconditional horizontal clipping is added. Hosted acceptance and review of the resulting revision remain required.

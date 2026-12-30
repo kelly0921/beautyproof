@@ -42,6 +42,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   z-index: 30;
   top: 0;
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   align-items: center;
   justify-content: space-between;
   min-height: 64px;
@@ -53,7 +55,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; }
 .brand-mark { width: 28px; height: 28px; border: 1.5px solid var(--plum); border-radius: 50% 50% 45% 55%; position: relative; transform: rotate(-11deg); }
 .brand-mark::after { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--mint); top: 7px; left: 8px; }
-.top-actions { display: flex; align-items: center; gap: 10px; }
+.top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .demo-label { color: var(--plum); font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .link-button, .ghost-button, .primary-button, .secondary-button, .choice-button {
   border: 0;
