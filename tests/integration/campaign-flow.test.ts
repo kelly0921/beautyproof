@@ -50,6 +50,12 @@ async function prepareCampaignTrial(scenario: DemoScenario) {
 describe("sponsored Proof Campaign loop", () => {
   beforeEach(async () => await demoRepository.reset());
 
+  it("returns a missing-campaign error instead of empty evidence", async () => {
+    const response = await getCampaignCoverage(new Request("http://test/coverage"), params("missing-campaign"));
+    expect(response.status).toBe(404);
+    expect(await response.json()).toMatchObject({ ok: false, error: { code: "CAMPAIGN_NOT_FOUND" } });
+  });
+
   it("activates, enrolls, earns once, updates campaign coverage, and keeps public consent separate", async () => {
     const activation = await updateCampaign(request(`/api/proof-campaigns/${campaignId}`, { status: "active" }), params(campaignId));
     expect(activation.ok).toBe(true);

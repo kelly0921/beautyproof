@@ -16,13 +16,13 @@
     "upload:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare upload -- --keep-vars",
     "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "cf:dry-run": "opennextjs-cloudflare build && wrangler deploy --dry-run --keep-vars",
-    "seed": "tsx scripts/seed.ts",
+    "seed": "node --import tsx scripts/seed.ts",
     "check:persistence": "tsx scripts/check-persistence.ts"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.2",
     "@supabase/supabase-js": "^2.112.0",
-    "next": "16.3.0",
+    "next": "16.5.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "zod": "^4.1.0"
@@ -35,11 +35,16 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "eslint": "^9.35.0",
-    "eslint-config-next": "16.3.0",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4.1.0",
     "tsx": "^4.20.0",
     "typescript": "^5.9.0",
-    "vitest": "^3.2.0",
+    "vitest": "^4.1.12",
     "wrangler": "^4.123.0"
+  },
+  "overrides": {
+    "@node-minify/terser": {
+      "terser": "5.51.4"
+    }
   }
 }

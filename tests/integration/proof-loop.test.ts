@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST as createCachedAnalysis } from "../../app/api/skin-analysis/tasks/route";
 import { POST as uploadAnalysis } from "../../app/api/skin-analysis/upload/route";
 import { POST as createProofWindow } from "../../app/api/proof-windows/route";
@@ -12,7 +12,12 @@ async function json<T>(response: Response) {
 }
 
 describe("persisted Proof Loop", () => {
-  beforeEach(async () => await demoRepository.reset());
+  beforeEach(async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-08-11T12:00:00Z"));
+    await demoRepository.reset();
+  });
+  afterEach(() => vi.useRealTimers());
 
   it("stores simulated analyses and keeps their consented receipt out of real-evidence counts", async () => {
     const baselineResponse = await createCachedAnalysis(new Request("http://test/api/skin-analysis/tasks", {

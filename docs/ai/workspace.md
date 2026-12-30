@@ -34,6 +34,8 @@ The hackathon build is recorded as complete, with no new feature work planned.
 
 ## Check results
 
+**Current continuation:** the [baseline follow-up](baseline-followup-2026-12-29.md) restores the missing aggregate route, fixes the calendar-dependent test, patches dependencies and adds hosted CI. All 41 unit/integration tests, types, lint, seed, production build, local serving and dry Worker bundle now pass; full dependency audit is clear. Cloudflare Settings > Builds was subsequently checked and has no Git repository connected. The rows below preserve the original migration evidence.
+
 Run on 2026-12-30 UTC on a Linux cloud machine with Node 22.24.0, npm 10.9.9, no credentials and no `.env.local`.
 
 | Command | Result on unmodified app code |
@@ -75,6 +77,6 @@ Check **Workers & Pages > beautyproof > Settings > Build** before merging applic
 ## Continue here
 
 1. `git fetch origin`, then start a new branch from `main`.
-2. `bash scripts/agent-setup.sh`, then `bash scripts/agent-check.sh`. Until the two failures above are fixed, expect `Failed: typecheck test build`.
+2. `bash scripts/agent-setup.sh`, then `bash scripts/agent-check.sh`. All existing groups should now pass; check the current hosted Quality run for browser validation.
 3. `npm run dev` and open <http://localhost:3026/demo>. No credentials are needed.
-4. First task: look for `app/api/proof-campaigns/[id]/coverage/route.ts` in the original local folder. Restore it, or rewrite it from the test's expectations, and change the ignore rule to `/coverage/`. Then make the dated test independent of today's date.
+4. The aggregate route is now tracked and the dated test has an explicit clock. Start new work from the reviewed baseline, keeping live APIs, database changes and deployments separate.
