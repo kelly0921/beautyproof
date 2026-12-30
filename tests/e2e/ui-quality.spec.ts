@@ -21,6 +21,18 @@ test("winner-ready routes stay inside every required viewport", async ({ page })
         clientWidth: document.documentElement.clientWidth,
         scrollWidth: document.documentElement.scrollWidth,
       }));
+      if (dimensions.scrollWidth > dimensions.clientWidth) {
+        const overflowingElements = await page.locator("main *").evaluateAll((elements) => elements
+          .map((element) => ({
+            tag: element.tagName,
+            className: element.className,
+            right: element.getBoundingClientRect().right,
+            width: element.getBoundingClientRect().width,
+          }))
+          .filter((element) => element.right > document.documentElement.clientWidth)
+          .slice(0, 12));
+        console.log("Viewport overflow:", JSON.stringify({ route, width, overflowingElements }));
+      }
       expect(dimensions.scrollWidth, `${route} overflowed at ${width}px`).toBeLessThanOrEqual(dimensions.clientWidth);
     }
   }
